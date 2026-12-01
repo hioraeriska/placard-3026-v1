@@ -4,9 +4,19 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const placard =
+const PLACARD_TEXT =
   "The robot vacuum, a flat disc that roamed the house each night eating dust, hair and the occasional charging cable, was treated as a pet, given a name, and apologised to whenever it became wedged under the sofa.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), placard, "utf8");
+const ENTRY_FILE = "entry.txt";
+
+function resolveOutDir(): string {
+  return process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+}
+
+function writeEntry(dir: string, text: string): void {
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, ENTRY_FILE), text, "utf8");
+}
+
+const outDir = resolveOutDir();
+writeEntry(outDir, PLACARD_TEXT);
